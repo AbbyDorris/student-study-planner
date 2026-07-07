@@ -1,0 +1,525 @@
+/* ============================================================
+   Student Study Planner - styles.css
+   Formal academic theme: navy, white, light grey, green
+   ============================================================ */
+
+/* ---------- 1. Colour variables ---------- */
+:root {
+  --navy: #14284B;
+  --navy-dark: #0E1D38;
+  --navy-soft: #3D5378;
+  --green: #2E7D4F;
+  --green-dark: #23613D;
+  --green-light: #E4F2EA;
+  --white: #FFFFFF;
+  --grey-light: #F2F4F7;
+  --grey-border: #D9DFE7;
+  --grey-text: #4A5568;
+  --amber-light: #FDF3E1;
+  --amber-text: #8A5A00;
+  --blue-light: #E4ECF7;
+  --radius: 10px;
+  --shadow-card: 0 2px 6px rgba(20, 40, 75, 0.08);
+  --shadow-card-hover: 0 8px 20px rgba(20, 40, 75, 0.16);
+}
+
+/* ---------- 2. Base styles ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background-color: var(--grey-light);
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+p {
+  color: var(--grey-text);
+}
+
+a {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+.site-header {
+  background-color: var(--navy);
+  border-bottom: 4px solid var(--green);
+}
+
+.site-header .navbar-brand {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.site-header .navbar-brand .brand-mark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--green);
+  border-radius: 3px;
+  margin-right: 0.5rem;
+}
+
+.site-header .nav-link {
+  color: #C9D4E4;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+}
+
+.site-header .nav-link:hover {
+  color: var(--white);
+  background-color: var(--navy-soft);
+}
+
+/* Active state for the current page link */
+.site-header .nav-link.active {
+  color: var(--white);
+  background-color: var(--green);
+}
+
+.site-header .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.site-header .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ---------- 4. Hero and page banners ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: var(--white);
+  padding: 4.5rem 0;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: #D4DDEA;
+  font-size: 1.1rem;
+  max-width: 640px;
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  background-color: rgba(46, 125, 79, 0.25);
+  color: #A9E3C2;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.page-banner {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 2.75rem 0;
+  border-bottom: 4px solid var(--green);
+}
+
+.page-banner h1 {
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.page-banner p {
+  color: #D4DDEA;
+  margin-bottom: 0;
+  max-width: 720px;
+}
+
+.page-banner img {
+  width: 64px;
+  height: 64px;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn-primary-green {
+  display: inline-block;
+  background-color: var(--green);
+  color: var(--white);
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 0.7rem 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-primary-green:hover {
+  background-color: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--white);
+}
+
+.btn-outline-light-nav {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 8px;
+  padding: 0.7rem 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-outline-light-nav:hover {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+/* ---------- 6. Cards ---------- */
+.card-panel {
+  background-color: var(--white);
+  border: 1px solid var(--grey-border);
+  border-top: 4px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  height: 100%;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-panel img.card-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.9rem;
+}
+
+.card-panel h3 {
+  font-size: 1.15rem;
+}
+
+.card-link {
+  font-weight: 700;
+}
+
+/* Day planner cards use a green top border to signal action */
+.day-card {
+  border-top-color: var(--green);
+}
+
+.day-card h3 {
+  border-bottom: 2px solid var(--grey-light);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Study block list items */
+.study-block {
+  background-color: var(--grey-light);
+  border-left: 4px solid var(--navy);
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.study-block strong {
+  color: var(--navy);
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.study-block span {
+  color: var(--grey-text);
+  font-size: 0.95rem;
+}
+
+.study-block.evening {
+  border-left-color: var(--green);
+}
+
+/* ---------- 7. Status labels for the tracker ---------- */
+.status-label {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-not-started {
+  background-color: var(--grey-light);
+  color: var(--grey-text);
+  border: 1px solid var(--grey-border);
+}
+
+.status-in-progress {
+  background-color: var(--blue-light);
+  color: var(--navy);
+  border: 1px solid #B9CBE6;
+}
+
+.status-review {
+  background-color: var(--amber-light);
+  color: var(--amber-text);
+  border: 1px solid #EBD3A6;
+}
+
+.status-complete {
+  background-color: var(--green-light);
+  color: var(--green-dark);
+  border: 1px solid #BBDECA;
+}
+
+.priority-high {
+  color: #A32020;
+  font-weight: 700;
+}
+
+.priority-medium {
+  color: var(--amber-text);
+  font-weight: 700;
+}
+
+.priority-low {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.assignment-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.assignment-meta li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--grey-border);
+  color: var(--grey-text);
+  font-size: 0.95rem;
+}
+
+.assignment-meta li:last-child {
+  border-bottom: none;
+}
+
+.assignment-meta li strong {
+  color: var(--navy);
+}
+
+/* ---------- 8. Sections ---------- */
+.section-pad {
+  padding: 3.5rem 0;
+}
+
+.section-alt {
+  background-color: var(--white);
+  border-top: 1px solid var(--grey-border);
+  border-bottom: 1px solid var(--grey-border);
+}
+
+.section-heading {
+  margin-bottom: 0.5rem;
+}
+
+.section-intro {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.guidance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guidance-list li {
+  background-color: var(--white);
+  border: 1px solid var(--grey-border);
+  border-left: 5px solid var(--green);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+  color: var(--grey-text);
+}
+
+.guidance-list li strong {
+  color: var(--navy);
+}
+
+/* ---------- 9. Forms ---------- */
+.form-card {
+  background-color: var(--white);
+  border: 1px solid var(--grey-border);
+  border-top: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.form-card label {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.form-card .required-mark {
+  color: var(--green-dark);
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  border: 1px solid var(--grey-border);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--navy);
+  background-color: var(--white);
+  margin-bottom: 1.1rem;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  border-color: var(--green);
+  outline: 3px solid rgba(46, 125, 79, 0.25);
+  outline-offset: 0;
+}
+
+.form-card input.input-error,
+.form-card textarea.input-error {
+  border-color: #A32020;
+  background-color: #FDF0F0;
+}
+
+/* Validation messages */
+.form-message {
+  display: none;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+  font-weight: 600;
+}
+
+.form-message.visible {
+  display: block;
+}
+
+.form-message.error {
+  background-color: #FDF0F0;
+  border: 1px solid #E8B9B9;
+  color: #A32020;
+}
+
+.form-message.success {
+  background-color: var(--green-light);
+  border: 1px solid #BBDECA;
+  color: var(--green-dark);
+}
+
+.privacy-note {
+  background-color: var(--grey-light);
+  border-left: 4px solid var(--navy);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--grey-text);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+  background-color: var(--navy-dark);
+  color: #C9D4E4;
+  padding: 2rem 0;
+  margin-top: 3.5rem;
+  border-top: 4px solid var(--green);
+}
+
+.site-footer p {
+  color: #C9D4E4;
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ---------- 11. Utility classes ---------- */
+.text-green {
+  color: var(--green-dark);
+}
+
+.mt-section {
+  margin-top: 2.5rem;
+}
+
+.max-readable {
+  max-width: 760px;
+}
+
+/* ---------- 12. Responsive adjustments ---------- */
+@media (max-width: 767.98px) {
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .page-banner {
+    padding: 2rem 0;
+  }
+
+  .section-pad {
+    padding: 2.5rem 0;
+  }
+
+  .form-card {
+    padding: 1.4rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card-panel {
+    transition: none;
+  }
+
+  .card-panel:hover {
+    transform: none;
+  }
+}

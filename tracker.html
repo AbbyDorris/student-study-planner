@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track assignment deadlines, priorities, progress, and next actions with clear assignment cards.">
+  <title>Assignment Tracker | Student Study Planner</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header and navigation -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Student Study Planner</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="planner.html">Weekly Planner</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tracker.html">Assignment Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">Study Tips</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page banner -->
+    <section class="page-banner">
+      <div class="container d-flex align-items-center gap-3 flex-wrap">
+        <img src="images/task-icon.svg" alt="Checklist icon with a green tick">
+        <div>
+          <h1>Assignment Tracker</h1>
+          <p>Assignment tracking means keeping every piece of coursework visible with its due date, priority, progress, and next step. When nothing is hidden, nothing gets forgotten. The sample cards below show how to lay out your own tracker.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assignment cards -->
+    <section class="section-pad" aria-labelledby="assignments-heading">
+      <div class="container">
+        <h2 id="assignments-heading" class="section-heading">Current assignments</h2>
+        <p class="section-intro">Each card records five things: the assignment name, when it is due, how urgent it is, how far along it is, and the single next action to take.</p>
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <article class="card-panel">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <h3>Computing Website Report</h3>
+                <span class="status-label status-in-progress">In Progress</span>
+              </div>
+              <ul class="assignment-meta">
+                <li><strong>Due date:</strong> Friday 17 July 2026</li>
+                <li><strong>Priority:</strong> <span class="priority-high">High</span></li>
+                <li><strong>Progress status:</strong> In Progress</li>
+                <li><strong>Next action:</strong> Complete the testing section with screenshots of each page.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="card-panel">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <h3>Business Presentation</h3>
+                <span class="status-label status-not-started">Not Started</span>
+              </div>
+              <ul class="assignment-meta">
+                <li><strong>Due date:</strong> Monday 27 July 2026</li>
+                <li><strong>Priority:</strong> <span class="priority-medium">Medium</span></li>
+                <li><strong>Progress status:</strong> Not Started</li>
+                <li><strong>Next action:</strong> Choose a business topic and outline five key slides.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="card-panel">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <h3>Study Skills Reflection</h3>
+                <span class="status-label status-review">Review</span>
+              </div>
+              <ul class="assignment-meta">
+                <li><strong>Due date:</strong> Wednesday 15 July 2026</li>
+                <li><strong>Priority:</strong> <span class="priority-high">High</span></li>
+                <li><strong>Progress status:</strong> Review</li>
+                <li><strong>Next action:</strong> Proofread the final draft and check it against the marking criteria.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="card-panel">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <h3>IT Research Notes</h3>
+                <span class="status-label status-complete">Complete</span>
+              </div>
+              <ul class="assignment-meta">
+                <li><strong>Due date:</strong> Friday 3 July 2026</li>
+                <li><strong>Priority:</strong> <span class="priority-low">Low</span></li>
+                <li><strong>Progress status:</strong> Complete</li>
+                <li><strong>Next action:</strong> File the notes in your revision folder for the end of term test.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deadline management advice -->
+    <section class="section-pad section-alt" aria-labelledby="deadlines-heading">
+      <div class="container">
+        <h2 id="deadlines-heading" class="section-heading">How to Manage Assignment Deadlines</h2>
+        <div class="max-readable">
+          <p>Start every assignment by writing down its due date and working backwards. Decide when the research, first draft, and final check need to happen, then place those steps into your <a href="planner.html">Weekly Planner</a>.</p>
+          <p>Update each card's status at least twice a week. Moving an assignment from Not Started to In Progress early is the single best way to avoid last-minute pressure. When two deadlines clash, the one that is due sooner and worth more marks always takes priority.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Student Study Planner. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
